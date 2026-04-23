@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moedas & Economia Global – Jogo Educativo</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ══════════ TELA INICIAL ══════════ -->
+<div id="screen-start" class="screen active">
+  <div class="coin-bg"></div>
+  <div class="start-content">
+    <div class="game-logo">
+      <div class="logo-coin">💰</div>
+      <h1>Moedas &amp;<br>Economia Global</h1>
+      <p class="subtitle">Uma aventura pelo sistema financeiro mundial</p>
+      <div class="grade-badge">9º Ano · Geografia · 2º Bimestre</div>
+    </div>
+    <div class="phases-preview">
+      <div class="phase-card" data-phase="1">
+        <span class="phase-icon">📖</span>
+        <span class="phase-label">Fase 1 – O que é Moeda?</span>
+      </div>
+      <div class="phase-card" data-phase="2">
+        <span class="phase-icon">🌍</span>
+        <span class="phase-label">Fase 2 – Moedas do Mundo</span>
+      </div>
+      <div class="phase-card" data-phase="3">
+        <span class="phase-icon">💱</span>
+        <span class="phase-label">Fase 3 – Câmbio e Conversão</span>
+      </div>
+      <div class="phase-card" data-phase="4">
+        <span class="phase-icon">⚔️</span>
+        <span class="phase-label">Fase 4 – Poder Geopolítico</span>
+      </div>
+      <div class="phase-card" data-phase="5">
+        <span class="phase-icon">🏆</span>
+        <span class="phase-label">Fase 5 – Desafio Final</span>
+      </div>
+    </div>
+    <button id="btn-start" class="btn-primary pulse">COMEÇAR AVENTURA</button>
+    <div class="score-display" id="top-score-display"></div>
+  </div>
+</div>
+
+<!-- ══════════ TELA DE FASE ══════════ -->
+<div id="screen-phase" class="screen">
+  <div class="phase-header">
+    <button id="btn-back" class="btn-icon">← Voltar</button>
+    <div class="phase-info">
+      <span id="phase-title-bar"></span>
+      <span id="phase-progress"></span>
+    </div>
+    <div class="score-bar">⭐ <span id="current-score">0</span></div>
+  </div>
+
+  <!-- Intro da fase -->
+  <div id="phase-intro" class="phase-intro-card">
+    <div class="intro-illustration" id="intro-illustration"></div>
+    <h2 id="intro-phase-name"></h2>
+    <p id="intro-description"></p>
+    <button id="btn-play-phase" class="btn-primary">Jogar esta fase →</button>
+  </div>
+
+  <!-- Pergunta -->
+  <div id="question-area" class="question-area hidden">
+    <div class="question-image-container" id="question-image-container"></div>
+    <div class="question-card">
+      <div class="question-number" id="q-number"></div>
+      <p class="question-text" id="q-text"></p>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <button class="btn-next hidden" id="btn-next">Próxima →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TELA DE RESULTADO ══════════ -->
+<div id="screen-result" class="screen">
+  <div class="result-content">
+    <div class="result-trophy" id="result-trophy"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-message"></p>
+    <div class="result-stats">
+      <div class="stat-item">
+        <span class="stat-num" id="res-score"></span>
+        <span class="stat-label">Pontos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="res-correct"></span>
+        <span class="stat-label">Acertos</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" id="res-time"></span>
+        <span class="stat-label">Segundos</span>
+      </div>
+    </div>
+    <div class="result-btn-group">
+      <button id="btn-retry" class="btn-secondary">↩ Tentar Novamente</button>
+      <button id="btn-next-phase" class="btn-primary">Próxima Fase →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TELA FINAL ══════════ -->
+<div id="screen-end" class="screen">
+  <div class="end-content">
+    <div class="fireworks"></div>
+    <div class="end-trophy">🏆</div>
+    <h1>Parabéns, Economista!</h1>
+    <p>Você completou todas as 5 fases e dominou o conteúdo sobre Moedas e Economia Global!</p>
+    <div class="final-score-box">
+      <div class="final-score-num" id="final-score">0</div>
+      <div class="final-score-label">Pontuação Final</div>
+    </div>
+    <div id="medal-awarded"></div>
+    <button id="btn-restart" class="btn-primary">🔄 Jogar Novamente</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
